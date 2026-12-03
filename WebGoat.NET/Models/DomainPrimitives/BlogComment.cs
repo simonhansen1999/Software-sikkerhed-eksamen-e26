@@ -5,11 +5,11 @@ namespace WebGoat.NET.DomainPrimitives
 {
     public class BlogComment
     {
-        public const int MaxInputLength = 500;
+        private const int MaxInputLength = 500;
 
         // Allowlist: bogstaver (inkl. æøå), tal, mellemrum og almindelig tegnsætning.
         // Tegn som < > & = ` { } [ ] er ikke tilladt, så kommentaren ikke kan indeholde HTML eller kode.
-        private static readonly Regex AllowedCharacters = new(@"^[\p{L}\p{N}\s.,!?:;'""()\-+/@%]+$");
+        private readonly Regex AllowedCharacters = new(@"^[\p{L}\p{N}\s.,!?:;'""()\-+/@%]+$");
 
         public string Value { get; }
 

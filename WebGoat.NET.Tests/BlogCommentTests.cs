@@ -26,17 +26,17 @@ namespace WebGoat.NET.Tests
         [Fact]
         public void CommentAtMaxLength_IsAccepted()
         {
-            var input = new string('a', BlogComment.MaxInputLength);
+            var input = new string('a', 500);
 
             var comment = new BlogComment(input);
 
-            Assert.Equal(BlogComment.MaxInputLength, comment.Value.Length);
+            Assert.Equal(500, comment.Value.Length);
         }
 
         [Fact]
         public void CommentOverMaxLength_IsRejected()
         {
-            var input = new string('a', BlogComment.MaxInputLength + 1);
+            var input = new string('a', 501);
 
             Assert.Throws<ArgumentException>(() => new BlogComment(input));
         }

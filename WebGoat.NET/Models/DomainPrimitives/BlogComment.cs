@@ -17,24 +17,52 @@ namespace WebGoat.NET.DomainPrimitives
         {
             if (string.IsNullOrWhiteSpace(value))
             {
-                throw new ArgumentException("Kommentaren må ikke være tom.", nameof(value));
+                throw new ArgumentException("Kommentaren må ikke være tom.");
             }
 
             var trimmed = value.Trim();
 
             if (trimmed.Length > MaxInputLength)
             {
-                throw new ArgumentException($"Kommentaren må højst være {MaxInputLength} tegn.", nameof(value));
+                throw new ArgumentException($"Kommentaren må højst være {MaxInputLength} tegn.");
             }
 
             if (!AllowedCharacters.IsMatch(trimmed))
             {
-                throw new ArgumentException("Kommentaren indeholder ikke-tilladte tegn.", nameof(value));
+                throw new ArgumentException("Kommentaren indeholder ikke-tilladte tegn.");
             }
 
             Value = trimmed;
         }
 
         public override string ToString() => Value;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        private BlogComment(string value, bool skipValidation) => Value = value;
+
+        public static BlogComment FromStorage(string value) => new BlogComment(value, true);
     }
 }

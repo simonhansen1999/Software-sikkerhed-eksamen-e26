@@ -41,7 +41,13 @@ namespace WebGoatCore.Controllers
             }
 
             const int maxInputLength = 500;
-            if (string.IsNullOrEmpty(contents) && contents.Length > maxInputLength)
+            if (string.IsNullOrEmpty(contents))
+            {
+                ModelState.AddModelError(string.Empty, "Kommentaren er tom.");
+                return View(blogEntry);
+            }
+
+            if (contents.Length > maxInputLength)
             {
                 ModelState.AddModelError(string.Empty, "Kommentaren er for lang.");
                 return View(blogEntry);
@@ -52,9 +58,9 @@ namespace WebGoatCore.Controllers
             {
                 comment = new BlogComment(contents);
             }
-            catch (ArgumentException)
+            catch (ArgumentException ex)
             {
-                ModelState.AddModelError(string.Empty, $"Kommentaren kunne ikke gemmes. Den må højst være {BlogComment.MaxInputLength} tegn og må ikke indeholde tegn, som ikke er tilladt.");
+                ModelState.AddModelError(string.Empty, ex.Message);
                 return View(blogEntry);
             }
 
@@ -62,7 +68,7 @@ namespace WebGoatCore.Controllers
             var response = new BlogResponse()
             {
                 Author = userName,
-                Contents = comment.Value,
+                Contents = comment,
                 BlogEntryId = entryId,
                 ResponseDate = DateTime.Now
             };

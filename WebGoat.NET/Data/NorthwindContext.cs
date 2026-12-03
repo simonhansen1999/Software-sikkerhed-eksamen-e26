@@ -1,12 +1,13 @@
-﻿using WebGoatCore.Models;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using Microsoft.Data.Sqlite;
-using System.IO;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using System.IO;
+using WebGoat.NET.DomainPrimitives;
+using WebGoatCore.Models;
 
 namespace WebGoatCore.Data
 {
@@ -54,6 +55,10 @@ namespace WebGoatCore.Data
         {
             base.OnModelCreating(modelBuilder);
             modelBuilder.Entity<OrderDetail>().HasKey(a => new { a.ProductId, a.OrderId });
+
+            modelBuilder.Entity<BlogResponse>()
+                .Property(r => r.Contents)
+                .HasConversion(c => c.Value, v => BlogComment.FromStorage(v));
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
